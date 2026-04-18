@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GNi Data Corporation — Data Entry Proficiency Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #112240;
+    --navy-light: #1C3461;
+    --gold: #C8A96E;
+    --gold-light: #E8C98E;
+    --gold-dim: #8A6E42;
+    --cream: #F5F0E8;
+    --cream-dark: #E8E0D0;
+    --white: #FFFFFF;
+    --text-body: #2C3E50;
+    --text-muted: #6B7C93;
+    --success: #1A6B4A;
+    --success-bg: #E8F5EE;
+    --error: #8B2020;
+    --error-bg: #FDF0F0;
+    --warning: #7A5C00;
+    --warning-bg: #FFF8E6;
+    --border: rgba(200, 169, 110, 0.25);
+    --border-strong: rgba(200, 169, 110, 0.5);
+    --shadow-sm: 0 2px 8px rgba(10,22,40,0.08);
+    --shadow-md: 0 8px 32px rgba(10,22,40,0.12);
+    --shadow-lg: 0 24px 64px rgba(10,22,40,0.18);
+    --radius: 4px;
+    --radius-lg: 8px;
+    --radius-xl: 16px;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--text-body);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--navy);
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .nav-logo-mark {
+    width: 42px; height: 42px;
+    border: 1.5px solid var(--gold);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark svg { width: 22px; height: 22px; }
+  .nav-logo-text { display: flex; flex-direction: column; }
+  .nav-logo-name {
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 700;
+    color: var(--white); letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .nav-logo-sub {
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 400; margin-top: 2px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-link {
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(255,255,255,0.65); text-decoration: none; font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: var(--gold); }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); font-family: var(--font-body);
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 8px 20px; border-radius: var(--radius); cursor: pointer;
+    font-weight: 500; transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+    padding: 100px 2rem 80px;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(rgba(200,169,110,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,169,110,1) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-glow {
+    position: absolute; top: -80px; right: 10%;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(200,169,110,0.1); border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 700; color: var(--white);
+    line-height: 1.12; letter-spacing: -0.02em;
+    max-width: 720px; margin-bottom: 1.5rem;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-desc {
+    font-size: 16px; color: rgba(255,255,255,0.55);
+    max-width: 560px; line-height: 1.75; margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem; padding-top: 2.5rem;
+    border-top: 1px solid rgba(200,169,110,0.15);
+  }
+  .hero-stat-val {
+    font-family: var(--font-display); font-size: 32px; font-weight: 700;
+    color: var(--gold); line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 6px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* ── SECTION CHROME ── */
+  .section-rule {
+    width: 48px; height: 2px; background: var(--gold); margin-bottom: 1rem;
+  }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold-dim); font-weight: 500; margin-bottom: 0.5rem;
+  }
+  .section-heading {
+    font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700; color: var(--navy); line-height: 1.2; letter-spacing: -0.02em;
+  }
+
+  /* ── ASSESSMENT MAIN ── */
+  .assessment-section {
+    max-width: 1200px; margin: 0 auto;
+    padding: 80px 2rem;
+  }
+  .assessment-grid {
+    display: grid; grid-template-columns: 340px 1fr; gap: 3rem; align-items: start;
+    margin-top: 3rem;
+  }
+
+  /* SIDEBAR */
+  .sidebar {}
+  .sidebar-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius-xl); overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .sidebar-card-head {
+    background: var(--navy); padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+  }
+  .sidebar-card-head h3 {
+    font-family: var(--font-display); font-size: 17px;
+    color: var(--white); font-weight: 500;
+  }
+  .sidebar-card-head p { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+  .sidebar-body { padding: 1.5rem; }
+
+  .field-group { margin-bottom: 1.25rem; }
+  .field-label {
+    display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); font-weight: 500; margin-bottom: 6px;
+  }
+  .field-input {
+    width: 100%; height: 42px; padding: 0 14px;
+    border: 1px solid var(--border-strong); border-radius: var(--radius);
+    font-family: var(--font-body); font-size: 14px; color: var(--text-body);
+    background: var(--cream); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,169,110,0.15); }
+  .field-input::placeholder { color: rgba(107,124,147,0.5); }
+
+  .level-options { display: flex; flex-direction: column; gap: 8px; }
+  .level-opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--cream);
+  }
+  .level-opt:hover { border-color: var(--gold); background: #FDF9F2; }
+  .level-opt.active { border-color: var(--gold); background: #FDF9F2; box-shadow: 0 0 0 3px rgba(200,169,110,0.12); }
+  .level-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .dot-easy { background: #1A6B4A; }
+  .dot-medium { background: #B07E00; }
+  .dot-hard { background: #8B2020; }
+  .level-info { flex: 1; }
+  .level-name { font-size: 13px; font-weight: 500; color: var(--text-body); }
+  .level-desc-small { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .level-time-badge {
+    font-size: 11px; font-weight: 500; color: var(--gold-dim);
+    background: rgba(200,169,110,0.12); border-radius: 100px;
+    padding: 3px 10px; white-space: nowrap;
+  }
+
+  .sidebar-divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+
+  .start-button {
+    width: 100%; padding: 14px; border: none; border-radius: var(--radius-lg);
+    background: var(--navy); color: var(--gold); font-family: var(--font-body);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, transform 0.1s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .start-button:hover { background: var(--navy-light); }
+  .start-button:active { transform: scale(0.99); }
+  .start-button svg { width: 16px; height: 16px; }
+
+  .info-block { margin-top: 1.5rem; }
+  .info-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-key { color: var(--text-muted); }
+  .info-val { font-weight: 500; color: var(--text-body); }
+
+  /* MAIN PANEL */
+  .test-panel {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius-xl); overflow: hidden;
+    box-shadow: var(--shadow-md); min-height: 540px;
+  }
+  .panel-head {
+    background: var(--navy); padding: 1.25rem 1.75rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+  }
+  .panel-head-left h3 {
+    font-family: var(--font-display); font-size: 18px;
+    color: var(--white); font-weight: 500;
+  }
+  .panel-head-left p { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .panel-head-right { display: flex; align-items: center; gap: 1rem; }
+
+  /* TIMER */
+  .timer-wrap { display: flex; align-items: center; gap: 12px; }
+  .timer-visual { position: relative; width: 72px; height: 72px; }
+  .timer-visual svg { transform: rotate(-90deg); }
+  .t-bg { fill: none; stroke: rgba(200,169,110,0.15); stroke-width: 5; }
+  .t-fg { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear, stroke 0.4s; }
+  .timer-num {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: var(--font-mono); font-size: 17px; font-weight: 500; color: var(--white);
+    transition: color 0.3s;
+  }
+
+  /* LIVE STATS */
+  .live-stats { display: flex; gap: 0; }
+  .live-stat {
+    padding: 0 1.25rem; border-right: 1px solid rgba(200,169,110,0.15);
+    text-align: center;
+  }
+  .live-stat:last-child { border-right: none; }
+  .ls-val { font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: var(--gold); }
+  .ls-label { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+  /* PANEL BODY */
+  .panel-body { padding: 2rem; }
+
+  /* WELCOME STATE */
+  .welcome-state { text-align: center; padding: 4rem 2rem; }
+  .welcome-state .big-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: rgba(200,169,110,0.1); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+  .welcome-state h2 {
+    font-family: var(--font-display); font-size: 24px; font-weight: 500;
+    color: var(--navy); margin-bottom: 0.75rem;
+  }
+  .welcome-state p { font-size: 14px; color: var(--text-muted); max-width: 360px; margin: 0 auto; line-height: 1.7; }
+
+  /* PROGRESS */
+  .progress-section { margin-bottom: 1.5rem; }
+  .progress-meta {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--text-muted); margin-bottom: 8px;
+  }
+  .progress-track { height: 4px; background: var(--border); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); border-radius: 100px; transition: width 0.15s; }
+
+  /* PASSAGE */
+  .passage-section { margin-bottom: 1.5rem; }
+  .passage-label {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); font-weight: 500; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .passage-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .passage-text {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.5rem;
+    font-size: 16px; line-height: 1.85; letter-spacing: 0.01em;
+    font-family: var(--font-body); user-select: none; min-height: 100px;
+  }
+  .passage-text.mono-mode { font-family: var(--font-mono); font-size: 14px; }
+  .c-ok { color: var(--success); }
+  .c-bad { color: var(--error); text-decoration: underline; background: rgba(139,32,32,0.07); border-radius: 2px; }
+  .c-cur {
+    border-bottom: 2.5px solid var(--navy);
+    color: var(--navy); animation: blink 0.9s step-end infinite;
+  }
+  .c-pending { color: var(--text-muted); }
+  @keyframes blink { 0%,100%{border-color:var(--navy)}50%{border-color:transparent} }
+
+  /* INPUT */
+  .input-section { margin-bottom: 1.5rem; }
+  .input-label-row {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); font-weight: 500; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .input-label-row::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .typing-area {
+    width: 100%; padding: 1rem 1.25rem;
+    border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+    font-family: var(--font-mono); font-size: 15px; color: var(--text-body);
+    background: var(--white); outline: none; resize: none; min-height: 80px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    line-height: 1.7;
+  }
+  .typing-area:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,169,110,0.12); }
+  .typing-area:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ACTION ROW */
+  .action-row { display: flex; gap: 10px; justify-content: flex-end; }
+  .btn-ghost {
+    padding: 10px 20px; border: 1px solid var(--border-strong); border-radius: var(--radius);
+    background: transparent; color: var(--text-muted); font-family: var(--font-body);
+    font-size: 13px; cursor: pointer; letter-spacing: 0.05em; transition: 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-submit {
+    padding: 10px 28px; border: none; border-radius: var(--radius);
+    background: var(--navy); color: var(--gold); font-family: var(--font-body);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, transform 0.1s;
+  }
+  .btn-submit:hover { background: var(--navy-light); }
+  .btn-submit:active { transform: scale(0.99); }
+
+  /* ALERT */
+  .alert {
+    border-radius: var(--radius); padding: 10px 16px;
+    font-size: 13px; margin-bottom: 1rem; display: none;
+    align-items: center; gap: 10px; border-left: 3px solid;
+  }
+  .alert.visible { display: flex; }
+  .alert-warn { background: var(--warning-bg); color: var(--warning); border-color: #C8A000; }
+  .alert-err { background: var(--error-bg); color: var(--error); border-color: #8B2020; }
+
+  /* RESULTS */
+  .results-state { display: none; }
+  .results-state.visible { display: block; }
+
+  .results-header-bar {
+    background: var(--navy);
+    padding: 1.5rem 2rem; margin: -2rem -2rem 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .grade-circle {
+    width: 68px; height: 68px; border-radius: 50%;
+    border: 2px solid var(--gold); display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .grade-letter {
+    font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--gold);
+  }
+  .results-title-group h2 {
+    font-family: var(--font-display); font-size: 22px; font-weight: 700;
+    color: var(--white); letter-spacing: -0.01em;
+  }
+  .results-title-group p { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  .metrics-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden; margin-bottom: 1.5rem;
+  }
+  .metric-cell {
+    padding: 1.25rem; text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .metric-cell:last-child { border-right: none; }
+  .metric-num {
+    font-family: var(--font-mono); font-size: 30px; font-weight: 500;
+    color: var(--navy); line-height: 1;
+  }
+  .metric-unit { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .metric-label-sm { font-size: 11px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px; }
+
+  .feedback-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem; font-size: 14px; color: var(--text-body); line-height: 1.75;
+  }
+  .feedback-card strong { color: var(--navy); font-weight: 500; }
+
+  .cert-strip {
+    background: var(--navy); border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .cert-seal {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid var(--gold); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cert-text { flex: 1; }
+  .cert-text p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+  .cert-text strong { color: var(--gold); font-weight: 500; }
+
+  .results-actions { display: flex; gap: 10px; justify-content: center; }
+  .btn-gold {
+    padding: 12px 28px; border: 1px solid var(--gold); border-radius: var(--radius);
+    background: var(--gold); color: var(--navy); font-family: var(--font-body);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: 0.2s;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline-navy {
+    padding: 12px 28px; border: 1px solid var(--navy); border-radius: var(--radius);
+    background: transparent; color: var(--navy); font-family: var(--font-body);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: 0.2s;
+  }
+  .btn-outline-navy:hover { background: var(--navy); color: var(--white); }
+
+  /* HISTORY */
+  .history-section {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 2rem 80px;
+  }
+  .history-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-sm);
+  }
+  .history-head {
+    background: var(--navy); padding: 1rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .history-head h3 {
+    font-family: var(--font-display); font-size: 16px; color: var(--white); font-weight: 500;
+  }
+  .history-head p { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .history-table { width: 100%; border-collapse: collapse; }
+  .history-table th {
+    padding: 10px 1.5rem; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-muted); font-weight: 500; text-align: left;
+    border-bottom: 1px solid var(--border); background: #FAFAF8;
+  }
+  .history-table td {
+    padding: 12px 1.5rem; font-size: 13px; color: var(--text-body);
+    border-bottom: 1px solid var(--border);
+  }
+  .history-table tr:last-child td { border-bottom: none; }
+  .history-table tr:hover td { background: #FDFAF5; }
+  .badge-level {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 100px; font-weight: 500;
+  }
+  .badge-easy { background: #E8F5EE; color: #1A6B4A; }
+  .badge-medium { background: #FFF8E6; color: #7A5C00; }
+  .badge-hard { background: #FDF0F0; color: #8B2020; }
+  .grade-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    font-size: 12px; font-weight: 700; font-family: var(--font-display);
+  }
+  .grade-A { background: #E8F5EE; color: #1A6B4A; }
+  .grade-B { background: #E6F1FB; color: #0C447C; }
+  .grade-C { background: #FFF8E6; color: #7A5C00; }
+  .grade-D { background: #FDF0F0; color: #8B2020; }
+
+  /* HOW IT WORKS */
+  .how-section {
+    background: var(--navy);
+    padding: 80px 2rem;
+  }
+  .how-inner { max-width: 1200px; margin: 0 auto; }
+  .how-section .section-heading { color: var(--white); }
+  .how-section .section-label { color: var(--gold-dim); }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; margin-top: 3rem;
+  }
+  .step-card {
+    border: 1px solid rgba(200,169,110,0.15); border-radius: var(--radius-xl);
+    padding: 1.5rem; position: relative;
+  }
+  .step-num {
+    font-family: var(--font-display); font-size: 48px; font-weight: 700;
+    color: rgba(200,169,110,0.12); line-height: 1; margin-bottom: 1rem;
+  }
+  .step-title { font-family: var(--font-display); font-size: 16px; color: var(--white); font-weight: 500; margin-bottom: 8px; }
+  .step-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-mid); border-top: 1px solid rgba(200,169,110,0.15);
+    padding: 3rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-logo-name { font-family: var(--font-display); font-size: 15px; color: var(--white); font-weight: 500; }
+  .footer-logo-sub { font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2px; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-link { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-link:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+  @keyframes fadeUp { to { opacity: 1; transform: none; } }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+
+  /* RESPONSIVE */
+  @media(max-width: 900px) {
+    .assessment-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: repeat(2,1fr); }
+    .metrics-row { grid-template-columns: repeat(2,1fr); }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links { display: none; }
+  }
+  @media(max-width: 560px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .metrics-row { grid-template-columns: repeat(2,1fr); }
+    .live-stats { gap: 0; }
+    .ls-val { font-size: 16px; }
+    .live-stat { padding: 0 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="5" width="18" height="2" rx="1" fill="#C8A96E"/>
+          <rect x="3" y="10" width="13" height="2" rx="1" fill="#C8A96E" opacity="0.6"/>
+          <rect x="3" y="15" width="8" height="2" rx="1" fill="#C8A96E" opacity="0.35"/>
+          <circle cx="18" cy="16" r="4" fill="none" stroke="#C8A96E" stroke-width="1.5"/>
+          <circle cx="18" cy="16" r="1.5" fill="#C8A96E"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <div class="nav-logo-name">GNi Data Corporation</div>
+        <div class="nav-logo-sub">Enterprise Data Solutions</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#">Solutions</a>
+      <a class="nav-link" href="#">Certifications</a>
+      <a class="nav-link" href="#">Analytics</a>
+      <a class="nav-link" href="#">Support</a>
+    </div>
+    <button class="nav-cta" onclick="document.getElementById('assessment').scrollIntoView({behavior:'smooth'})">Begin Test</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up">GNi Certified Proficiency Program</div>
+    <h1 class="hero-title fade-up delay-1">
+      Data Entry<br/><span>Proficiency</span><br/>Assessment
+    </h1>
+    <p class="hero-desc fade-up delay-2">
+      Benchmark your typing speed, accuracy, and data-handling capability against GNi's industry-standard thresholds. Receive an official performance report upon completion.
+    </p>
+    <div class="hero-stats fade-up delay-3">
+      <div>
+        <div class="hero-stat-val">98.4<span style="font-size:18px;">%</span></div>
+        <div class="hero-stat-label">Client satisfaction</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">200K<span style="font-size:18px;">+</span></div>
+        <div class="hero-stat-label">Assessments completed</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">3</div>
+        <div class="hero-stat-label">Difficulty levels</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">ISO</div>
+        <div class="hero-stat-label">Certified process</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="how-inner">
+    <div class="section-label">Process</div>
+    <div class="section-heading">How the assessment works</div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Register your details</div>
+        <div class="step-desc">Enter your full name and select the difficulty tier appropriate for your role or target position.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">Read the passage</div>
+        <div class="step-desc">A randomised data entry passage is generated. Study it before beginning — the timer starts on your first keystroke.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Type under time limit</div>
+        <div class="step-desc">Reproduce the passage as accurately and quickly as possible. Live feedback tracks your WPM and accuracy in real time.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-title">Receive your grade</div>
+        <div class="step-desc">Upon submission, GNi's scoring engine analyses your performance and issues a lettered grade with detailed diagnostics.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSMENT -->
+<section class="assessment-section" id="assessment">
+  <div class="section-label">Assessment Centre</div>
+  <div class="section-heading">Begin your evaluation</div>
+
+  <div class="assessment-grid">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">
+          <h3>Candidate Registration</h3>
+          <p>Complete the form to access the test</p>
+        </div>
+        <div class="sidebar-body">
+          <div class="field-group">
+            <label class="field-label" for="cand-name">Full name</label>
+            <input class="field-input" id="cand-name" type="text" placeholder="e.g. Jane Mwangi" maxlength="48" autocomplete="name"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cand-id">Employee / Candidate ID</label>
+            <input class="field-input" id="cand-id" type="text" placeholder="e.g. GNI-0042 (optional)" maxlength="20"/>
+          </div>
+
+          <div class="sidebar-divider"></div>
+
+          <div class="field-label" style="margin-bottom:10px;">Select difficulty tier</div>
+          <div class="level-options">
+            <div class="level-opt active" data-level="easy" onclick="selectLevel(this,'easy')">
+              <div class="level-dot dot-easy"></div>
+              <div class="level-info">
+                <div class="level-name">Entry Level</div>
+                <div class="level-desc-small">Prose sentences, basic vocabulary</div>
+              </div>
+              <div class="level-time-badge">90 sec</div>
+            </div>
+            <div class="level-opt" data-level="medium" onclick="selectLevel(this,'medium')">
+              <div class="level-dot dot-medium"></div>
+              <div class="level-info">
+                <div class="level-name">Intermediate</div>
+                <div class="level-desc-small">Numbers, codes, punctuation</div>
+              </div>
+              <div class="level-time-badge">60 sec</div>
+            </div>
+            <div class="level-opt" data-level="hard" onclick="selectLevel(this,'hard')">
+              <div class="level-dot dot-hard"></div>
+              <div class="level-info">
+                <div class="level-name">Advanced</div>
+                <div class="level-desc-small">Datasets, APIs, special characters</div>
+              </div>
+              <div class="level-time-badge">45 sec</div>
+            </div>
+          </div>
+
+          <div class="sidebar-divider"></div>
+
+          <div id="alert-name" class="alert alert-err">Please enter your full name before starting.</div>
+
+          <button class="start-button" onclick="startTest()">
+            <svg viewBox="0 0 16 16" fill="none"><polygon points="4,2 14,8 4,14" fill="currentColor"/></svg>
+            Start Assessment
+          </button>
+
+          <div class="info-block">
+            <div class="info-row">
+              <span class="info-key">Scoring standard</span>
+              <span class="info-val">ISO 25010</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Min. passing WPM</span>
+              <span class="info-val" id="req-wpm">40 WPM</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Min. accuracy</span>
+              <span class="info-val">88%</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Certificate issued</span>
+              <span class="info-val">Grade A or B</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN TEST PANEL -->
+    <div class="test-panel">
+      <div class="panel-head">
+        <div class="panel-head-left">
+          <h3>Data Entry Test Interface</h3>
+          <p id="panel-subtitle">Complete registration to begin</p>
+        </div>
+        <div class="panel-head-right">
+          <div class="live-stats">
+            <div class="live-stat">
+              <div class="ls-val" id="live-wpm">—</div>
+              <div class="ls-label">WPM</div>
+            </div>
+            <div class="live-stat">
+              <div class="ls-val" id="live-acc">—</div>
+              <div class="ls-label">Acc.</div>
+            </div>
+            <div class="live-stat">
+              <div class="ls-val" id="live-chars">—</div>
+              <div class="ls-label">Chars</div>
+            </div>
+          </div>
+          <div class="timer-visual" style="margin-left:1rem;">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <circle class="t-bg" cx="36" cy="36" r="30"/>
+              <circle class="t-fg" id="t-fg" cx="36" cy="36" r="30"
+                stroke-dasharray="188.5" stroke-dashoffset="0"/>
+            </svg>
+            <div class="timer-num" id="timer-disp">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-body">
+
+        <!-- WELCOME IDLE -->
+        <div class="welcome-state" id="state-welcome">
+          <div class="big-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect x="4" y="8" width="24" height="3" rx="1.5" fill="#C8A96E"/>
+              <rect x="4" y="14" width="18" height="3" rx="1.5" fill="#C8A96E" opacity="0.5"/>
+              <rect x="4" y="20" width="12" height="3" rx="1.5" fill="#C8A96E" opacity="0.25"/>
+            </svg>
+          </div>
+          <h2>Ready to begin your assessment</h2>
+          <p>Fill in your name on the left panel and choose a difficulty tier, then press <strong>Start Assessment</strong> to load your test passage.</p>
+        </div>
+
+        <!-- ACTIVE TEST -->
+        <div id="state-test" style="display:none;">
+          <div id="alert-test" class="alert alert-warn"></div>
+
+          <div class="progress-section">
+            <div class="progress-meta">
+              <span id="prog-label">Progress</span>
+              <span id="prog-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="prog-bar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="passage-section">
+            <div class="passage-label">Reference passage — reproduce exactly</div>
+            <div class="passage-text" id="passage-display"></div>
+          </div>
+
+          <div class="input-section">
+            <div class="input-label-row">Your typed entry</div>
+            <textarea class="typing-area" id="typing-input"
+              placeholder="Begin typing here. The timer starts on your first keystroke."
+              rows="3" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-ghost" onclick="resetTest()">↺ Reset attempt</button>
+            <button class="btn-submit" onclick="submitTest()">Submit & Analyse →</button>
+          </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="results-state" id="state-results">
+          <div class="results-header-bar">
+            <div class="grade-circle">
+              <div class="grade-letter" id="r-grade">A</div>
+            </div>
+            <div class="results-title-group">
+              <h2 id="r-title">Outstanding Performance</h2>
+              <p id="r-sub">GNi Data Corporation — Official Assessment Report</p>
+            </div>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-cell">
+              <div class="metric-num" id="r-wpm">0</div>
+              <div class="metric-unit">WPM</div>
+              <div class="metric-label-sm">Words / minute</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-num" id="r-acc">0%</div>
+              <div class="metric-unit"></div>
+              <div class="metric-label-sm">Accuracy</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-num" id="r-chars">0</div>
+              <div class="metric-unit">chars</div>
+              <div class="metric-label-sm">Correct entries</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-num" id="r-errors">0</div>
+              <div class="metric-unit">errors</div>
+              <div class="metric-label-sm">Mistakes</div>
+            </div>
+          </div>
+
+          <div class="feedback-card" id="r-feedback"></div>
+
+          <div class="cert-strip">
+            <div class="cert-seal">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="8" stroke="#C8A96E" stroke-width="1.5"/>
+                <path d="M6 10l3 3 5-5" stroke="#C8A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="cert-text">
+              <p>This assessment was conducted under <strong>GNi Data Corporation's ISO-certified evaluation framework</strong>. Results are time-stamped and appended to the candidate's proficiency record for internal HR use.</p>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button class="btn-outline-navy" onclick="goHome()">← Back to registration</button>
+            <button class="btn-gold" onclick="retryTest()">Retry assessment →</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HISTORY TABLE -->
+<section class="history-section" id="history-section" style="display:none;">
+  <div class="history-card">
+    <div class="history-head">
+      <div>
+        <h3>Recent Assessment Results</h3>
+        <p>Stored locally on this device — last 8 sessions</p>
+      </div>
+    </div>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Candidate</th>
+          <th>Level</th>
+          <th>WPM</th>
+          <th>Accuracy</th>
+          <th>Grade</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="history-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HOW IT WORKS bottom repeat removed for brevity -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div style="width:32px;height:32px;border:1.5px solid rgba(200,169,110,0.4);border-radius:4px;display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="5" width="18" height="2" rx="1" fill="#C8A96E"/>
+          <rect x="3" y="10" width="13" height="2" rx="1" fill="#C8A96E" opacity="0.6"/>
+          <rect x="3" y="15" width="8" height="2" rx="1" fill="#C8A96E" opacity="0.35"/>
+        </svg>
+      </div>
+      <div>
+        <div class="footer-logo-name">GNi Data Corporation</div>
+        <div class="footer-logo-sub">Enterprise Data Solutions</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a class="footer-link" href="#">Privacy Policy</a>
+      <a class="footer-link" href="#">Terms of Service</a>
+      <a class="footer-link" href="#">Certification Standards</a>
+      <a class="footer-link" href="#">Contact HR</a>
+    </div>
+    <div class="footer-copy">&copy; 2026 GNi Data Corporation. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+const PASSAGES = {
+  easy: [
+    "The quarterly sales report shows that revenue increased by twelve percent compared to the previous year. All regional offices submitted their figures on time and the data was verified by the finance team before publication.",
+    "Customer records must be entered accurately into the database system. Each entry requires a unique identification number, full name, contact details, and the date of the first transaction with our organization.",
+    "The inventory count revealed that stock levels are adequate for the upcoming season. Warehouse staff confirmed the totals and updated the central records system to reflect current quantities available.",
+    "Data integrity is essential for any organization that relies on accurate reporting. All entries must be double-checked before submission to ensure the final reports reflect the true state of the business."
+  ],
+  medium: [
+    "Invoice #INV-2024-08291 was processed on 14 March 2024 for a total of $4,875.50. The order included 25 units at $195.02 each. Delivery was confirmed by signature at 09:43 AM, reference code: DLV-GNI-7741.",
+    "Employee ID: EMP-00342, Name: J. Kowalski, Department: Data Analytics, Start Date: 01-Jun-2022, Salary Band: L4, Annual Review Score: 87.5%, Performance Flag: GREEN, Last Updated: 2024-Q1.",
+    "Server uptime for Q3 was 99.72%, with two scheduled maintenance windows of 4 hours each. Total requests processed: 1,482,950 — peak load at 3:15 PM on 09 August reached 47,300 requests per minute.",
+    "Transaction log entry: TXN-20240315-004489, Amount: USD 12,043.75, Currency Rate: 1.0823, Account: 9934-XXXX-0021, Status: CLEARED, Auth Code: 8A2F-E91C, Timestamp: 2024-03-15T14:22:09Z."
+  ],
+  hard: [
+    "GNi-DB-PROD://cluster-07/shard-3 | Record: 0xA4F3C9B1 | Hash: SHA256:d4e8b2f1c7a930e5 | Fields: 14 | Null count: 0 | Integrity: PASS | Latency: 2.34ms | Sync: 2024-03-15T08:00:00.000Z",
+    "FIELD MAPPING v3.1: src_col[CustomerID|BIGINT|NOT NULL] -> dest_col[cust_id|INT64|PK], src_col[TxnDate|TIMESTAMP(6)] -> dest_col[transaction_at|DATETIME64(3)], transform: ROUND(revenue,2) AS net_revenue;",
+    "ALERT[P1]: Node gni-prod-db-04 CPU: 97.8% | RAM: 31.2/32GB | IOPS: 48,291 | Queue depth: 842 | Replication lag: 1,203ms | Action: SCALE-OUT initiated @ 2024-03-15 22:14:07 UTC | Ticket: INC-GNI-094821",
+    "API_CALL: POST /v2/data/ingest | Key: gni_k_8f3d2a1c9e7b | Payload: {records:2500,batch_id:'BTC-20240315-994',checksum:'a7f3c2e1',compress:'gzip',priority:HIGH} | Response: 202 ACCEPTED | ETA: 00:04:32"
+  ]
+};
+const DURATIONS = { easy: 90, medium: 60, hard: 45 };
+const MIN_WPM = { easy: 35, medium: 45, hard: 60 };
+const GRADES = [
+  { min: 80, acc: 95, grade: 'A', title: 'Outstanding Performance', desc: 'Exceptional speed and accuracy well above GNi\'s certification threshold. This candidate is cleared for high-volume data entry roles and qualifies for the GNi Gold Certificate.' },
+  { min: 60, acc: 88, grade: 'B', title: 'Proficient Performance',  desc: 'Solid, reliable data entry capability meeting GNi\'s standard certification threshold. Minor improvements to either speed or accuracy will elevate performance to the top tier.' },
+  { min: 40, acc: 75, grade: 'C', title: 'Developing Performance',  desc: 'Meets baseline requirements for supervised data entry. It is recommended the candidate undertakes a 30-day practice programme before re-attempting for a passing grade.' },
+  { min: 0,  acc: 0,  grade: 'D', title: 'Below Threshold',         desc: 'Performance is below GNi\'s minimum certification standard. Consistent daily practice targeting accuracy first, then speed, is strongly recommended before the next attempt.' }
+];
+
+let st = { level: 'easy', timer: null, timeLeft: 90, totalTime: 90, passage: '', started: false, finished: false, name: '', id: '' };
+let history = [];
+try { history = JSON.parse(localStorage.getItem('gni_hist') || '[]'); } catch(e) {}
+
+function selectLevel(el, level) {
+  document.querySelectorAll('.level-opt').forEach(x => x.classList.remove('active'));
+  el.classList.add('active'); st.level = level;
+  const wpm = { easy: '35 WPM', medium: '45 WPM', hard: '60 WPM' };
+  document.getElementById('req-wpm').textContent = wpm[level];
+}
+
+function startTest() {
+  const name = document.getElementById('cand-name').value.trim();
+  const alertEl = document.getElementById('alert-name');
+  if (!name) { alertEl.classList.add('visible'); return; }
+  alertEl.classList.remove('visible');
+  st.name = name;
+  st.id = document.getElementById('cand-id').value.trim();
+  st.passage = PASSAGES[st.level][Math.floor(Math.random() * PASSAGES[st.level].length)];
+  st.timeLeft = DURATIONS[st.level]; st.totalTime = DURATIONS[st.level];
+  st.started = false; st.finished = false;
+  clearInterval(st.timer);
+  document.getElementById('state-welcome').style.display = 'none';
+  document.getElementById('state-test').style.display = 'block';
+  document.getElementById('state-results').classList.remove('visible');
+  document.getElementById('alert-test').classList.remove('visible');
+  document.getElementById('typing-input').value = '';
+  document.getElementById('typing-input').disabled = false;
+  document.getElementById('panel-subtitle').textContent = `${name} · ${st.level.charAt(0).toUpperCase()+st.level.slice(1)} — ${DURATIONS[st.level]}s`;
+  renderPassage(''); updateLive(); updateTimerUI();
+  setTimeout(() => document.getElementById('typing-input').focus(), 50);
+  document.getElementById('assessment').scrollIntoView({ behavior: 'smooth' });
+}
+
+function renderPassage(typed) {
+  const p = st.passage; let html = '';
+  const mono = st.level === 'hard';
+  const el = document.getElementById('passage-display');
+  el.className = 'passage-text' + (mono ? ' mono-mode' : '');
+  for (let i = 0; i < p.length; i++) {
+    const raw = p[i]; const ch = raw === ' ' ? '&nbsp;' : raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    if (i < typed.length) {
+      html += typed[i] === raw ? `<span class="c-ok">${ch}</span>` : `<span class="c-bad">${ch}</span>`;
+    } else if (i === typed.length) {
+      html += `<span class="c-cur">${ch}</span>`;
+    } else {
+      html += `<span class="c-pending">${ch}</span>`;
+    }
+  }
+  el.innerHTML = html;
+}
+
+function updateLive() {
+  const typed = document.getElementById('typing-input').value;
+  const p = st.passage;
+  let correct = 0, errors = 0;
+  for (let i = 0; i < Math.min(typed.length, p.length); i++) {
+    typed[i] === p[i] ? correct++ : errors++;
+  }
+  const elapsed = Math.max(1, st.totalTime - st.timeLeft);
+  const wpm = st.started ? Math.round((correct / 5) / (elapsed / 60)) : 0;
+  const acc = typed.length > 0 ? Math.round((correct / typed.length) * 100) : 100;
+  document.getElementById('live-wpm').textContent = st.started ? wpm : '—';
+  document.getElementById('live-acc').textContent = st.started ? acc + '%' : '—';
+  document.getElementById('live-chars').textContent = st.started ? correct : '—';
+  const pct = Math.min(100, Math.round((typed.length / p.length) * 100));
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+
+function updateTimerUI() {
+  const el = document.getElementById('timer-disp');
+  const m = Math.floor(st.timeLeft / 60), s = st.timeLeft % 60;
+  el.textContent = m > 0 ? `${m}:${s.toString().padStart(2,'0')}` : String(st.timeLeft);
+  const frac = st.timeLeft / st.totalTime;
+  const circ = 188.5;
+  const fg = document.getElementById('t-fg');
+  fg.style.strokeDashoffset = circ * (1 - frac);
+  fg.style.stroke = frac > 0.5 ? '#C8A96E' : frac > 0.25 ? '#BA7517' : '#8B2020';
+  el.style.color = frac > 0.25 ? '#fff' : '#F09595';
+}
+
+document.getElementById('typing-input').addEventListener('input', function() {
+  if (st.finished) return;
+  if (!st.started && this.value.length > 0) {
+    st.started = true;
+    st.timer = setInterval(() => {
+      st.timeLeft--;
+      updateTimerUI(); updateLive();
+      if (st.timeLeft <= 10 && st.timeLeft > 0) {
+        const a = document.getElementById('alert-test');
+        a.classList.add('visible');
+        a.textContent = `⚡ ${st.timeLeft} seconds remaining — submit your entry now.`;
+      }
+      if (st.timeLeft <= 0) { clearInterval(st.timer); endTest(); }
+    }, 1000);
+  }
+  renderPassage(this.value); updateLive();
+  if (this.value === st.passage) { clearInterval(st.timer); endTest(); }
+});
+
+function submitTest() { if (!st.started) return; clearInterval(st.timer); endTest(); }
+function resetTest() {
+  clearInterval(st.timer); st.started = false; st.finished = false;
+  st.timeLeft = DURATIONS[st.level]; st.totalTime = DURATIONS[st.level];
+  st.passage = PASSAGES[st.level][Math.floor(Math.random() * PASSAGES[st.level].length)];
+  document.getElementById('typing-input').value = '';
+  document.getElementById('typing-input').disabled = false;
+  document.getElementById('alert-test').classList.remove('visible');
+  document.getElementById('prog-bar').style.width = '0%';
+  document.getElementById('prog-pct').textContent = '0%';
+  renderPassage(''); updateLive(); updateTimerUI();
+  document.getElementById('typing-input').focus();
+}
+
+function endTest() {
+  if (st.finished) return; st.finished = true;
+  document.getElementById('typing-input').disabled = true;
+  const typed = document.getElementById('typing-input').value;
+  const p = st.passage;
+  let correct = 0, errors = 0;
+  for (let i = 0; i < Math.min(typed.length, p.length); i++) {
+    typed[i] === p[i] ? correct++ : errors++;
+  }
+  const elapsed = Math.max(1, st.totalTime - st.timeLeft);
+  const wpm = Math.round((correct / 5) / (elapsed / 60));
+  const acc = typed.length > 0 ? Math.round((correct / typed.length) * 100) : 0;
+  showResults(wpm, acc, correct, errors);
+}
+
+function showResults(wpm, acc, correct, errors) {
+  let g = GRADES[GRADES.length - 1];
+  for (const x of GRADES) { if (wpm >= x.min && acc >= x.acc) { g = x; break; } }
+  document.getElementById('r-grade').textContent = g.grade;
+  document.getElementById('r-title').textContent = g.title;
+  document.getElementById('r-sub').textContent = `GNi Data Corporation · ${st.name}${st.id ? ' · ' + st.id : ''}`;
+  document.getElementById('r-wpm').textContent = wpm;
+  document.getElementById('r-acc').textContent = acc + '%';
+  document.getElementById('r-chars').textContent = correct;
+  document.getElementById('r-errors').textContent = errors;
+  document.getElementById('r-feedback').innerHTML = `<strong>Performance analysis:</strong> ${g.desc} Your effective data throughput during this session was <strong>${Math.round(correct * 60 / Math.max(1, st.totalTime - st.timeLeft))} keystrokes per minute</strong> on the <em>${st.level}</em> difficulty tier.`;
+  document.getElementById('state-test').style.display = 'none';
+  document.getElementById('state-results').classList.add('visible');
+
+  const rec = { name: st.name, level: st.level, wpm, acc, grade: g.grade, date: new Date().toLocaleDateString('en-GB') };
+  history.unshift(rec); if (history.length > 8) history.pop();
+  try { localStorage.setItem('gni_hist', JSON.stringify(history)); } catch(e) {}
+  renderHistory();
+}
+
+function renderHistory() {
+  if (history.length === 0) return;
+  document.getElementById('history-section').style.display = 'block';
+  const rows = history.map(r => `
+    <tr>
+      <td style="font-weight:500;">${r.name}</td>
+      <td><span class="badge-level badge-${r.level}">${r.level}</span></td>
+      <td><strong>${r.wpm}</strong> WPM</td>
+      <td>${r.acc}%</td>
+      <td><span class="grade-pill grade-${r.grade}">${r.grade}</span></td>
+      <td style="color:var(--text-muted);">${r.date}</td>
+    </tr>`).join('');
+  document.getElementById('history-tbody').innerHTML = rows;
+}
+
+function retryTest() {
+  document.getElementById('state-results').classList.remove('visible');
+  startTest();
+}
+function goHome() {
+  clearInterval(st.timer); st.finished = false; st.started = false;
+  document.getElementById('state-test').style.display = 'none';
+  document.getElementById('state-results').classList.remove('visible');
+  document.getElementById('state-welcome').style.display = 'block';
+  document.getElementById('panel-subtitle').textContent = 'Complete registration to begin';
+  document.getElementById('live-wpm').textContent = '—';
+  document.getElementById('live-acc').textContent = '—';
+  document.getElementById('live-chars').textContent = '—';
+  document.getElementById('timer-disp').textContent = '—';
+  document.getElementById('t-fg').style.strokeDashoffset = 0;
+  renderHistory();
+}
+
+renderHistory();
+</script>
+</body>
+</html>
